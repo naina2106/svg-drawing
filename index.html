@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SVG Drawing</title>
+  <style>
+    svg {
+      border: 2px solid black;
+      cursor: crosshair;
+    }
+  </style>
+</head>
+<body>
+<svg id="box" width="600" height="400">
+  <polyline id="line" fill="none" stroke="black" stroke-width="2" />
+</svg>
+<script>
+  const svg = document.getElementById("box");
+  const line = document.getElementById("line");
+  let drawing = false;
+  let points = "";
+  function getPos(e) {
+    const rect = svg.getBoundingClientRect();
+    return {
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top
+    };
+  }
+  svg.addEventListener("mousedown", (e) => {
+    drawing = true;
+    points = "";
+    const p = getPos(e);
+    points += p.x + "," + p.y + " ";
+    line.setAttribute("points", points);
+  });
+  svg.addEventListener("mousemove", (e) => {
+    if (!drawing) return;
+    const p = getPos(e);
+    points += p.x + "," + p.y + " ";
+    line.setAttribute("points", points);
+  });
+  svg.addEventListener("mouseup", () => {
+    drawing = false;
+  });
+</script>
+</body>
+</html>
